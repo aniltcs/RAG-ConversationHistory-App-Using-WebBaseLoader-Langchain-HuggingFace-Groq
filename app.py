@@ -16,8 +16,13 @@ from langchain_core.runnables.history import RunnableWithMessageHistory
 import streamlit as st
 
 load_dotenv()
-os.environ['HF_TOKEN']=os.getenv("HF_TOKEN"
-                                 )
+os.environ['HF_TOKEN']=os.getenv("HF_TOKEN")
+
+## Langsmith Tracking
+os.environ["LANGCHAIN_API_KEY"]=os.getenv("LANGCHAIN_API_KEY")
+os.environ["LANGCHAIN_TRACING_V2"]="true"
+os.environ["LANGCHAIN_PROJECT"]="RAG Q&A App with webBaseLoader & Chat History"
+
 groq_api_key=os.getenv("GROQ_API_KEY")
 llm=ChatGroq(groq_api_key=groq_api_key,model_name="llama-3.1-8b-instant")
 
